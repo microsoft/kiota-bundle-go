@@ -13,8 +13,8 @@ github.com/microsoft/kiota-abstractions-go v1.12.4 h1:j+/HIvt3vYOv3ZMaOyCW/QFgGz
 github.com/microsoft/kiota-abstractions-go v1.12.4/go.mod h1:bKor5TRJSK9odtjA8/YjV/7mmwqHz/0UBnwZME9Gt04=
 github.com/microsoft/kiota-http-go v1.7.1 h1:X2WHehF7FPemkp/3aXF0PqwvKDtLtQg9TW0ZzSdx+jQ=
 github.com/microsoft/kiota-http-go v1.7.1/go.mod h1:fj14uAUdkTkgRyazaxGmGJFUbOZA9AsKreYFtqeyvtQ=
-github.com/microsoft/kiota-serialization-form-go v1.1.8 h1:wPkEMs+G//57EsGCY3XQozrdC7u+6OJ6/i9Dm7yxv8Q=
-github.com/microsoft/kiota-serialization-form-go v1.1.8/go.mod h1:sB/8W8AxQMavaHSIZ0qbfNTfVWsR3DjpN7gsjhegtGY=
+github.com/microsoft/kiota-serialization-form-go v1.1.9 h1:FhqvqKrAF0z/8nGI0Z524EMeZYYZLVT5aR6XsgjYJ14=
+github.com/microsoft/kiota-serialization-form-go v1.1.9/go.mod h1:00X6ZDFALwXJnmf6PbPo6lkGjIFVHAYuSekFo5epni8=
 github.com/microsoft/kiota-serialization-json-go v1.1.6 h1:gybC1PhqkclOmI3QSH2apRIb5V8WPR5NW7S4VTTtED8=
 github.com/microsoft/kiota-serialization-json-go v1.1.6/go.mod h1:opCQcO0nwSjOTa5iEpMYuQfFFHCsT4pTgqPWRM8nVYY=
 github.com/microsoft/kiota-serialization-multipart-go v1.1.7 h1:4mcvMPw2hXaz35bn3zSDpqtQlq7+Qr1hxGY5G7EttIE=
