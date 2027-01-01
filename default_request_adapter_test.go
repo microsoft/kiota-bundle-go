@@ -986,3 +986,58 @@ func TestSetupDefaultsRepopulatesEmptyParseNodeRegistryMap(t *testing.T) {
 	assert.Contains(t, deserializerMap, "application/x-www-form-urlencoded")
 	absser.DefaultParseNodeFactoryInstance.Unlock()
 }
+
+func TestUninitializedAdapterGetBaseUrlReturnsEmpty(t *testing.T) {
+	adapter := &DefaultRequestAdapter{}
+	assert.Empty(t, adapter.GetBaseUrl())
+
+	// Seed the embedded adapter directly so the test fails if GetBaseUrl omits isUninitialized().
+	adapter.NetHttpRequestAdapter.SetBaseUrl("https://graph.microsoft.com/v1.0")
+	assert.Empty(t, adapter.GetBaseUrl())
+}
+
+func TestUninitializedAdapterSetBaseUrlIsNoOp(t *testing.T) {
+	adapter := &DefaultRequestAdapter{}
+	assert.NotPanics(t, func() {
+		adapter.SetBaseUrl("https://graph.microsoft.com/v1.0")
+	})
+	assert.Empty(t, adapter.GetBaseUrl())
+	assert.Empty(t, adapter.NetHttpRequestAdapter.GetBaseUrl())
+
+	adapter.NetHttpRequestAdapter.SetBaseUrl("https://initial.example")
+	adapter.SetBaseUrl("https://graph.microsoft.com/v1.0")
+	assert.Equal(t, "https://initial.example", adapter.NetHttpRequestAdapter.GetBaseUrl())
+}
+
+func TestNilAdapterBaseUrlAccessorsAreSafe(t *testing.T) {
+	var adapter *DefaultRequestAdapter
+	assert.NotPanics(t, func() {
+		adapter.SetBaseUrl("https://graph.microsoft.com/v1.0")
+		assert.Empty(t, adapter.GetBaseUrl())
+	})
+}
+
+func TestInitializedAdapterSetAndGetBaseUrl(t *testing.T) {
+	adapter, err := NewDefaultRequestAdapter(&absauth.AnonymousAuthenticationProvider{})
+	assert.NoError(t, err)
+	assert.NotNil(t, adapter)
+
+	adapter.SetBaseUrl("https://graph.microsoft.com/v1.0")
+	assert.Equal(t, "https://graph.microsoft.com/v1.0", adapter.GetBaseUrl())
+
+	adapter.SetBaseUrl("")
+	assert.Empty(t, adapter.GetBaseUrl())
+}
+
+func TestUninitializedAdapterRemainsUninitializedAfterSetBaseUrl(t *testing.T) {
+	adapter := &DefaultRequestAdapter{}
+	adapter.SetBaseUrl("https://graph.microsoft.com/v1.0")
+
+	reqInfo := abs.NewRequestInformation()
+	reqInfo.UrlTemplate = "{+baseurl}/me"
+	_, err := adapter.ConvertToNativeRequest(context.Background(), reqInfo)
+	assert.ErrorIs(t, err, ErrUninitializedRequestAdapter)
+
+	err = adapter.SendNoContent(context.Background(), reqInfo, nil)
+	assert.ErrorIs(t, err, ErrUninitializedRequestAdapter)
+}
