@@ -990,6 +990,10 @@ func TestSetupDefaultsRepopulatesEmptyParseNodeRegistryMap(t *testing.T) {
 func TestUninitializedAdapterGetBaseUrlReturnsEmpty(t *testing.T) {
 	adapter := &DefaultRequestAdapter{}
 	assert.Empty(t, adapter.GetBaseUrl())
+
+	// Seed the embedded adapter directly so the test fails if GetBaseUrl omits isUninitialized().
+	adapter.NetHttpRequestAdapter.SetBaseUrl("https://graph.microsoft.com/v1.0")
+	assert.Empty(t, adapter.GetBaseUrl())
 }
 
 func TestUninitializedAdapterSetBaseUrlIsNoOp(t *testing.T) {
@@ -998,6 +1002,11 @@ func TestUninitializedAdapterSetBaseUrlIsNoOp(t *testing.T) {
 		adapter.SetBaseUrl("https://graph.microsoft.com/v1.0")
 	})
 	assert.Empty(t, adapter.GetBaseUrl())
+	assert.Empty(t, adapter.NetHttpRequestAdapter.GetBaseUrl())
+
+	adapter.NetHttpRequestAdapter.SetBaseUrl("https://initial.example")
+	adapter.SetBaseUrl("https://graph.microsoft.com/v1.0")
+	assert.Equal(t, "https://initial.example", adapter.NetHttpRequestAdapter.GetBaseUrl())
 }
 
 func TestNilAdapterBaseUrlAccessorsAreSafe(t *testing.T) {
