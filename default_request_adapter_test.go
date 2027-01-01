@@ -1019,3 +1019,16 @@ func TestInitializedAdapterSetAndGetBaseUrl(t *testing.T) {
 	adapter.SetBaseUrl("")
 	assert.Empty(t, adapter.GetBaseUrl())
 }
+
+func TestUninitializedAdapterRemainsUninitializedAfterSetBaseUrl(t *testing.T) {
+	adapter := &DefaultRequestAdapter{}
+	adapter.SetBaseUrl("https://graph.microsoft.com/v1.0")
+
+	reqInfo := abs.NewRequestInformation()
+	reqInfo.UrlTemplate = "{+baseurl}/me"
+	_, err := adapter.ConvertToNativeRequest(context.Background(), reqInfo)
+	assert.ErrorIs(t, err, ErrUninitializedRequestAdapter)
+
+	err = adapter.SendNoContent(context.Background(), reqInfo, nil)
+	assert.ErrorIs(t, err, ErrUninitializedRequestAdapter)
+}
