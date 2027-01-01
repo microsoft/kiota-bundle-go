@@ -81,7 +81,7 @@ func NewDefaultRequestAdapterWithParseNodeFactoryAndSerializationWriterFactoryAn
 
 // GetBaseUrl returns the base URL for the request adapter or empty string if the receiver is nil.
 func (a *DefaultRequestAdapter) GetBaseUrl() string {
-	if a == nil {
+	if a == nil || a.isUninitialized() {
 		return ""
 	}
 	return a.NetHttpRequestAdapter.GetBaseUrl()
