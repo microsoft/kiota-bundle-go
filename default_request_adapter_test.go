@@ -986,3 +986,8 @@ func TestSetupDefaultsRepopulatesEmptyParseNodeRegistryMap(t *testing.T) {
 	assert.Contains(t, deserializerMap, "application/x-www-form-urlencoded")
 	absser.DefaultParseNodeFactoryInstance.Unlock()
 }
+
+func TestUninitializedAdapterGetBaseUrlReturnsEmpty(t *testing.T) {
+	adapter := &DefaultRequestAdapter{}
+	assert.Empty(t, adapter.GetBaseUrl())
+}
