@@ -89,7 +89,7 @@ func (a *DefaultRequestAdapter) GetBaseUrl() string {
 
 // SetBaseUrl sets the base URL for the request adapter or performs a no-op if the receiver is nil.
 func (a *DefaultRequestAdapter) SetBaseUrl(baseUrl string) {
-	if a == nil {
+	if a == nil || a.isUninitialized() {
 		return
 	}
 	a.NetHttpRequestAdapter.SetBaseUrl(baseUrl)
