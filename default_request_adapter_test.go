@@ -991,3 +991,11 @@ func TestUninitializedAdapterGetBaseUrlReturnsEmpty(t *testing.T) {
 	adapter := &DefaultRequestAdapter{}
 	assert.Empty(t, adapter.GetBaseUrl())
 }
+
+func TestUninitializedAdapterSetBaseUrlIsNoOp(t *testing.T) {
+	adapter := &DefaultRequestAdapter{}
+	assert.NotPanics(t, func() {
+		adapter.SetBaseUrl("https://graph.microsoft.com/v1.0")
+	})
+	assert.Empty(t, adapter.GetBaseUrl())
+}
