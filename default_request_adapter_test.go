@@ -1007,3 +1007,15 @@ func TestNilAdapterBaseUrlAccessorsAreSafe(t *testing.T) {
 		assert.Empty(t, adapter.GetBaseUrl())
 	})
 }
+
+func TestInitializedAdapterSetAndGetBaseUrl(t *testing.T) {
+	adapter, err := NewDefaultRequestAdapter(&absauth.AnonymousAuthenticationProvider{})
+	assert.NoError(t, err)
+	assert.NotNil(t, adapter)
+
+	adapter.SetBaseUrl("https://graph.microsoft.com/v1.0")
+	assert.Equal(t, "https://graph.microsoft.com/v1.0", adapter.GetBaseUrl())
+
+	adapter.SetBaseUrl("")
+	assert.Empty(t, adapter.GetBaseUrl())
+}
